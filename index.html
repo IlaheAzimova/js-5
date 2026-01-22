@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        td {
+            padding: 15px;
+            border: 1px solid gray;
+
+        }
+
+        hr {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>inputa yazilan ededden 1 e qeder azalma</h2>
+    <input type="number" id="a">
+    <button onclick="ok()">ok</button>
+    <span id="msj"></span>
+    <script>
+        const msj = document.getElementById('msj')
+        const a = document.getElementById('a')
+
+        function ok() {
+            let kod = a.value
+            for (let i = a.value - 1; i >= 1; i--) {
+                if (i == 1) {
+                    kod += i
+                } else {
+                    kod += ', ' + i
+                }
+
+            }
+            msj.innerHTML = kod
+
+
+        }
+
+
+
+    </script>
+    <hr>
+    <h2>1den 100e kimi input number qeder artma</h2>
+    <input type="number" id="b">
+    <button onclick="ok2()">ok</button>
+    <span id="res"></span>
+    <script>
+        function ok2() {
+            cvb = ''
+            const b = document.getElementById('b')
+            const msj = document.getElementById('msj')
+            for (let i = 1; i <= 100; i += +b.value) {
+                if (i == 1) {
+                    cvb += i
+                } else {
+                    cvb += ', ' + i
+                }
+            }
+            res.innerHTML = cvb
+
+        }
+    </script>
+    <hr>
+    <h2>1den 1ci inputdaki number-a qeder 2ci inputdaki qeder artma</h2>
+    <input type="number" id="a1">
+    <input type="number" id="a2">
+    <button onclick="ok3()">ok</button>
+    <span id="res3"></span>
+    <script>
+        const a1 = document.getElementById('a1')
+        const a2 = document.getElementById('a2')
+        const res3 = document.getElementById('res3')
+        function ok3() {
+            cvb3 = ''
+            for (let i = 1; i <= a1.value; i += +a2.value) {
+                if (i == 1) {
+                    cvb3 += i
+                } else {
+                    cvb3 += ', ' + i
+                }
+
+            }
+            res3.innerHTML = cvb3
+        }
+    </script>
+    <hr>
+    <h2>inputa yazilan ededden 1 e qeder azalma table-da</h2>
+    <input type="number" id="n" />
+    <button onclick="ok4()">ok</button>
+    <table id="tbl"></table>
+    <script>
+        const n = document.getElementById('n')
+        const tbl = document.getElementById('tbl')
+        function ok4() {
+            let kods = '<tr>'
+            for (let i = n.value; i >= 1; i--) {
+                kods += `<td>${i}</td>`
+            }
+
+            kods += '</tr>'
+            tbl.innerHTML = kods
+        }
+    </script>
+    <hr>
+    <h2>Fibonacci</h2>
+    <input type="number" id="fib">
+    <button onclick="fibo()">=</button>
+    <span id="fb"></span>
+    <script>
+        function fibo() {
+            ntc = ''
+            let a = 0, b = 1, c
+            for (let i = 1; i <= fib.value; i++) {
+                if (i == 1) {
+                    ntc += a
+                }
+                else if (i == 2) {
+                    ntc += ',' + b
+                }
+                else {
+                    c = a + b
+                    a = b
+                    b = c
+                    ntc += ',' + c
+                }
+
+            }
+            fb.innerHTML = ntc
+
+
+        }
+    </script>
+    <hr>
+    <h2>Kvadrat kok</h2>
+    Bir eded daxil edin: <input type="number" id="k">
+    <button onclick="tap()">gonder</button>
+    <p id="kok"></p>
+    <script>
+        const k = document.getElementById('k')
+        const kok = document.getElementById('kok')
+        function tap() {
+            let kvkok = 0
+            for (i = 1; i * i <= k.value; i++) {
+                if (i * i == k.value) {
+                    kvkok = i
+                }
+                else {
+                    kvkok = 'Tam koku yoxdur'
+                }
+
+            }
+            kok.innerHTML = 'Kvadrat koku: ' + kvkok
+
+        }
+
+    </script>
+    <hr>
+    <h2>Tek ve cut yoxla </h2>
+    Bir eded daxil edin: <input type="number" id="tc">
+    <button onclick="gnd()">Gonder</button>
+    <p id="ad"></p>
+    <script>
+        const tc = document.getElementById('tc')
+        const ad = document.getElementById('ad')
+
+        function gnd() {
+            let netice = ' cutdur'
+            for (let i = 1; i <= tc.value; i++) {
+                if (i == tc.value && i % 2 != 0) {
+                    netice = ' tekdir'
+                }
+
+            }
+            ad.innerHTML = tc.value + netice
+
+
+        }
+
+
+
+    </script>
+
+
+
+
+
+</body>
+
+</html>
